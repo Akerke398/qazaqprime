@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хабарландыру орналастыру — QazaqPrime</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="add-apt">
+
+    <header id="appHeader" class="site-header"></header>
+
+    <main class="page-main">
+        <div class="surface-card" style="max-width: 760px; margin: 0 auto;">
+            <div class="surface-head">
+                <h3>Жаңа пәтер хабарландыруын қосу</h3>
+                <a href="index.html" class="btn btn-light btn-sm">Каталогқа қайту</a>
+            </div>
+            <div class="surface-body" id="addAptContainer">
+                <form id="addAptForm" onsubmit="handleAddApartment(event)">
+                    <div class="filter-fields" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 14px;">
+                        <div class="field">
+                            <label>Мәміле түрі</label>
+                            <select class="input-control" id="newDealType" required>
+                                <option value="rent">Жалға беру (айлық)</option>
+                                <option value="buy">Сату</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Қала</label>
+                            <select class="input-control" id="newCity" onchange="updateNewDistricts()" required></select>
+                        </div>
+                        <div class="field">
+                            <label>Аудан</label>
+                            <select class="input-control" id="newDistrict" required></select>
+                        </div>
+                    </div>
+
+                    <div class="filter-fields" style="grid-template-columns: 1fr 1fr; margin-bottom: 14px;">
+                        <div class="field">
+                            <label>Ықшамаудан / Тұрғын кешен</label>
+                            <input type="text" class="input-control" id="newMicrodistrict" placeholder="Мысалы: Айнабұлақ-2 ықшамауданы">
+                        </div>
+                        <div class="field">
+                            <label>Хабарландыру атауы</label>
+                            <input type="text" class="input-control" id="newTitle" placeholder="Мысалы: 2 бөлмелі пәтер, жөндеумен" required>
+                        </div>
+                    </div>
+
+                    <div class="field" style="margin-bottom: 14px;">
+                        <label>Нақты мекенжайы</label>
+                        <input type="text" class="input-control" id="newAddress" placeholder="Көше немесе ықшамаудан, үй, қабат" required>
+                    </div>
+
+                    <div class="filter-fields" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 14px;">
+                        <div class="field">
+                            <label>Бағасы (₸)</label>
+                            <input type="number" class="input-control" id="newPrice" placeholder="180000" required>
+                        </div>
+                        <div class="field">
+                            <label>Бөлме саны</label>
+                            <input type="number" class="input-control" id="newRooms" min="1" max="10" value="2" required>
+                        </div>
+                        <div class="field">
+                            <label>Ауданы (м²)</label>
+                            <input type="number" class="input-control" id="newArea" placeholder="56" required>
+                        </div>
+                        <div class="field">
+                            <label>Тұрушылар</label>
+                            <input type="text" class="input-control" id="newMaxPeople" placeholder="1-3 адамға" required>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 12.5px; color: var(--ink-muted); margin-bottom: 14px;">Байланыс нөмірі: +7 700 306 4729 (қоңырау және WhatsApp).</p>
+                    <div class="field" style="margin-bottom: 14px;">
+                        <label>Негізгі фото сілтемесі (URL)</label>
+                        <input type="url" class="input-control" id="newImage" value="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" required>
+                    </div>
+
+                    <div class="field" style="margin-bottom: 18px;">
+                        <label>Сипаттамасы (төлем шарттары, жиһаз, техника)</label>
+                        <textarea class="input-control" id="newDesc" rows="3" placeholder="Төлем шарттары, жиһаз, тұрмыстық техника және жақын орналасқан нысандар..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-accent" style="width: 100%; padding: 11px;">
+                        <i class="ph ph-check"></i> Каталогқа орналастыру
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div id="globalModals"></div>
+    <div class="toast-stack" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

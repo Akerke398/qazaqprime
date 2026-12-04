@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Қаралған пәтерлер — QazaqPrime</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="viewed">
+
+    <header id="appHeader" class="site-header"></header>
+
+    <main class="page-main">
+        <div class="list-head">
+            <h2>Қаралған пәтерлер тарихы</h2>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn btn-light btn-sm" onclick="clearViewedHistory()">Тарихты тазарту</button>
+                <a href="index.html" class="btn btn-dark btn-sm">Каталог</a>
+            </div>
+        </div>
+        <div class="listing-grid" id="viewedGrid"></div>
+    </main>
+
+    <div id="globalModals"></div>
+    <div class="toast-stack" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
